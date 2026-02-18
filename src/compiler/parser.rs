@@ -173,6 +173,45 @@ impl Parser {
     fn parse_component(&mut self) -> Result<Node, ParserError> {
         let name = self.expect_identifier("component name")?;
 
+        let mut props = Vec::new();
+
+        // Check for props (e.g., "-> title: String")
+        while self.check(TokenType::Property) {
+            self.advance(); // consume ->
+
+            let prop_name = self.expect_identifier("prop name")?;
+
+            // Skip the colon
+            if self.check(TokenType::Attribute) && self.peek().value == ":" {
+                self.advance();
+            }
+
+            // Get the type
+            let prop_type = if self.check(TokenType::Identifier) {
+                let type_str = self.advance().value.to_lowercase();
+                match type_str.as_str() {
+                    "string" => PropType::String,
+                    "number" => PropType::Number,
+                    "boolean" => PropType::Boolean,
+                    "array" => PropType::Array,
+                    "object" => PropType::Object,
+                    "function" => PropType::Function,
+                    _ => PropType::Any,
+                }
+            } else {
+                PropType::Any
+            };
+
+            self.consume_newline()?;
+
+            props.push(PropDefinition {
+                name: prop_name,
+                prop_type,
+                optional: false,
+                default: None,
+            });
+        }
+
         self.consume_newline()?;
 
         let mut children = Vec::new();
@@ -199,7 +238,7 @@ impl Parser {
 
         Ok(Node::Component(ComponentNode {
             name,
-            props: vec![],
+            props,
             children,
             style,
             script: None,
