@@ -1,0 +1,13 @@
+{
+  "name": "meu-projeto",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "orbis dev",
+    "build": "orbis build",
+    "preview": "orbis preview"
+  },
+  "devDependencies": {
+    "@orbis/cli": "^1.0.0"
+  }
+}

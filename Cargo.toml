@@ -1,0 +1,38 @@
+[package]
+name = "orbis-ml"
+version = "1.0.0"
+edition = "2021"
+description = "OrbisML - A modern markup language that compiles to HTML"
+authors = ["OrbisML Team"]
+license = "MIT"
+repository = "https://github.com/orbisml/orbisml"
+
+[[bin]]
+name = "orbis"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+tokio = { version = "1.28", features = ["full"] }
+notify = "5.0"
+minify-html = "0.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+glob = "0.3"
+parking_lot = "0.12"
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+warp = "0.3"
+futures = "0.3"
+hotwatch = "0.4"
+anyhow = "1.0"
+async-stream = "0.3"
+
+[dev-dependencies]
+tempfile = "3.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

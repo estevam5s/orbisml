@@ -1,0 +1,1 @@
+cargo:rustc-env=MIME_TYPES_GENERATED_PATH=/Users/estevamsouza/Documents/language-marcacao/orbis-ml/target/release/build/mime_guess-9d4b21cd79276363/out/mime_types_generated.rs
