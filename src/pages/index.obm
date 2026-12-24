@@ -1,0 +1,12 @@
+@page index
+:html
+    :head
+        :title "OrbisML Test"
+    :body
+        :header
+            :h1 "Build Modern Web Apps"
+        :main
+            :p "A modern markup language"
+            :button "Get Started"
+        :footer
+            :small "© 2026 OrbisML"
