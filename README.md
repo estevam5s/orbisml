@@ -1,12 +1,85 @@
-# OrbisML - Linguagem de Marcação Moderna
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/OrbisML-v1.0.0-blue" alt="Version">
-  <img src="https://img.shields.io/badge/Rust-1.70%2B-orange" alt="Rust">
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
-</p>
+<img src="docs/marca/logo.svg" alt="Logo: OrbisML" width="120" />
 
-## O que é OrbisML?
+# OrbisML: interfaces web escritas por recuo, sem fechar tag
+
+**Você escreve pelo recuo da linha, e o compilador em Rust entrega o HTML.**
+
+Linguagem de marcação para criar páginas com menos ruído que o HTML. O compilador, escrito em Rust, passa pelo lexer, pelo parser e pelo gerador, e produz HTML pronto para o navegador.
+
+🔗 **Primeiros passos:** [doc/getting-started.md](doc/getting-started.md) · **Sintaxe:** [doc/syntax.md](doc/syntax.md) · **Linha de comando:** [doc/cli.md](doc/cli.md)
+
+> 🤝 **Vai continuar o projeto (você ou outro agente/dev)?** O compilador está em `src/compiler/` (lexer, parser, ast, generator) e os comandos em `src/cli/mod.rs`. A pasta `target/`, com o resultado da compilação, foi enviada por engano ao Git e responde por quase todos os arquivos: não edite nada nela.
+
+<br/>
+
+![Rust](https://img.shields.io/badge/Rust-CE422B?style=for-the-badge&logo=rust&logoColor=white)
+![Cargo](https://img.shields.io/badge/Cargo-000000?style=for-the-badge&logo=rust&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CLI](https://img.shields.io/badge/CLI-16181D?style=for-the-badge&logoColor=white)
+
+</div>
+
+---
+
+## 📑 Sumário
+
+1. [O que é](#-o-que-é)
+2. [É um SaaS ou Micro-SaaS?](#-é-um-saas-ou-micro-saas)
+3. [Visão geral em números](#-visão-geral-em-números)
+4. [O que é OrbisML?](#-o-que-é-orbisml)
+5. [Instalação](#-instalação)
+6. [Primeiro Projeto](#-primeiro-projeto)
+7. [Sintaxe Básica](#-sintaxe-básica)
+8. [Elementos](#-elementos)
+9. [Atributos](#-atributos)
+10. [Diretivas](#-diretivas)
+11. [Componentes](#-componentes)
+12. [Controle de Fluxo](#-controle-de-fluxo)
+13. [Estilos](#-estilos)
+14. [Scripts](#-scripts)
+15. [Slots](#-slots)
+16. [Eventos](#-eventos)
+17. [Expressões](#-expressões)
+18. [CLI](#-cli)
+19. [Configuração](#-configuração)
+20. [Exemplos Avançados](#-exemplos-avançados)
+21. [Guia de Referência Rápida](#-guia-de-referência-rápida)
+22. [Contribuindo](#-contribuindo)
+23. [Agradecimentos](#-agradecimentos)
+24. [Estrutura de pastas](#-estrutura-de-pastas)
+25. [Perguntas frequentes](#-perguntas-frequentes)
+26. [Licença](#-licença)
+
+---
+
+## 🎯 O que é
+
+OrbisML: linguagem de marcação moderna para criar interfaces web com sintaxe limpa baseada em indentação, unindo a simplicidade do HTML ao poder de JSX e Pug. Compilador escrito em Rust que gera HTML, com exemplos e documentação.
+
+---
+
+## 🏷 É um SaaS ou Micro-SaaS?
+
+Linguagem de programação aberta a estudo. Não é um serviço.
+
+---
+
+## 📊 Visão geral em números
+
+| Item | Quantidade |
+|---|---|
+| Linhas de Rust escritas à mão | cerca de 3.300 |
+| Etapas do compilador | 4 (lexer, parser, árvore e gerador) |
+| Guias em `doc/` | 8 |
+| Projeto de exemplo | 1 (locadora) |
+
+Contagem de 25/12/2026, sem a pasta `target/`.
+
+---
+
+## 📌 O que é OrbisML?
 
 OrbisML é uma linguagem de marcação moderna e expressiva projetada para criar interfaces web de forma rápida e elegante. Ela combina a simplicidade de HTML com a poder de linguagens como JSX e Pug, oferecendo uma sintaxe limpa baseada em indentação que é fácil de ler e manter.
 
@@ -21,45 +94,18 @@ OrbisML é uma linguagem de marcação moderna e expressiva projetada para criar
 
 ---
 
-## Índice
-
-1. [Instalação](#instalação)
-2. [Primeiro Projeto](#primeiro-projeto)
-3. [Sintaxe Básica](#sintaxe-básica)
-4. [Elementos](#elementos)
-5. [Atributos](#atributos)
-6. [Diretivas](#diretivas)
-7. [Componentes](#componentes)
-8. [Controle de Fluxo](#controle-de-fluxo)
-9. [Estilos](#estilos)
-10. [Scripts](#scripts)
-11. [Slots](#slots)
-12. [Eventos](#eventos)
-13. [Expressões](#expressões)
-14. [CLI](#cli)
-15. [Configuração](#configuração)
-16. [Exemplos Avançados](#exemplos-avançados)
-
----
-
-## Instalação
+## 💻 Instalação
 
 ### Pré-requisitos
 
 - Rust 1.70 ou superior
 - Cargo (geralmente incluído com Rust)
 
-### Instalando via Cargo
+### Compilando deste repositório
 
 ```bash
-cargo install orbis-ml
-```
-
-### Instalando via Git
-
-```bash
-git clone https://github.com/orbis-ml/orbis-ml.git
-cd orbis-ml
+git clone https://github.com/estevam5s/orbisml.git
+cd orbisml
 cargo install --path .
 ```
 
@@ -71,7 +117,7 @@ orbis --version
 
 ---
 
-## Primeiro Projeto
+## 📌 Primeiro Projeto
 
 ### Criando um Novo Projeto
 
@@ -108,7 +154,7 @@ Os arquivos compilados serão gerados no diretório `dist/`.
 
 ---
 
-## Sintaxe Básica
+## 📌 Sintaxe Básica
 
 ### Estrutura de Elementos
 
@@ -146,7 +192,7 @@ Use `->` para inserir texto:
 
 ---
 
-## Elementos
+## 📌 Elementos
 
 ### Elementos HTML Comuns
 
@@ -185,7 +231,7 @@ Use `->` para inserir texto:
 
 ---
 
-## Atributos
+## 📌 Atributos
 
 ### Atributos Simples
 
@@ -233,7 +279,7 @@ Atributos sem valor são treated as booleanos (true):
 
 ---
 
-## Diretivas
+## 🧠 Diretivas
 
 Diretivas são instruções especiais que definem a estrutura da aplicação.
 
@@ -279,7 +325,7 @@ Diretivas são instruções especiais que definem a estrutura da aplicação.
 
 ---
 
-## Componentes
+## 📌 Componentes
 
 ### Definindo Componentes
 
@@ -324,7 +370,7 @@ Diretivas são instruções especiais que definem a estrutura da aplicação.
 
 ---
 
-## Controle de Fluxo
+## ⚡ Controle de Fluxo
 
 ### Condicionais
 
@@ -387,7 +433,7 @@ Diretivas são instruções especiais que definem a estrutura da aplicação.
 
 ---
 
-## Estilos
+## 📌 Estilos
 
 ### Estilos em Componentes
 
@@ -450,7 +496,7 @@ Diretivas são instruções especiais que definem a estrutura da aplicação.
 
 ---
 
-## Scripts
+## ⌨ Scripts
 
 ### Bloco de Script
 
@@ -490,7 +536,7 @@ $server
 
 ---
 
-## Slots
+## 📌 Slots
 
 ### Definindo Slots em Componentes
 
@@ -527,7 +573,7 @@ $server
 
 ---
 
-## Eventos
+## 📌 Eventos
 
 ### Eventos inline
 
@@ -546,7 +592,7 @@ $server
 
 ---
 
-## Expressões
+## 📌 Expressões
 
 ### Interpolação de Strings
 
@@ -570,7 +616,7 @@ $server
 
 ---
 
-## CLI
+## ⌨ CLI
 
 ### Comandos Disponíveis
 
@@ -617,7 +663,7 @@ orbis info      # Informações do projeto
 
 ---
 
-## Configuração
+## 🔑 Configuração
 
 ### orbis.config.js
 
@@ -641,7 +687,7 @@ export default {
 
 ---
 
-## Exemplos Avançados
+## 📝 Exemplos Avançados
 
 ### Exemplo Completo de Página
 
@@ -775,7 +821,7 @@ export default {
 
 ---
 
-## Guia de Referência Rápida
+## 📌 Guia de Referência Rápida
 
 ### Símbolos
 
@@ -807,7 +853,7 @@ export default {
 
 ---
 
-## Contribuindo
+## 🤝 Contribuindo
 
 1. Fork o repositório
 2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`)
@@ -817,12 +863,46 @@ export default {
 
 ---
 
-## Licença
+## 🙏 Agradecimentos
 
-MIT License - Copyright (c) 2024 OrbisML
+Obrigado por usar OrbisML! Se tiver dúvidas ou sugestões, abra uma issue no GitHub.
 
 ---
 
-## Agradecimentos
+## 📁 Estrutura de pastas
 
-Obrigado por usar OrbisML! Se tiver dúvidas ou sugestões, abra uma issue no GitHub.
+```text
+src/compiler/                lexer, parser, árvore e gerador de HTML
+src/cli/                     comandos do orbis
+src/pages/                   página de teste
+doc/                         guias da linguagem
+examples/projects/locadora/  projeto de exemplo
+dist/                        HTML gerado
+```
+
+---
+
+## ❓ Perguntas frequentes
+
+**Dá para instalar com `cargo install orbis-ml`?**
+Ainda não. O pacote não está publicado no crates.io. Compile a partir deste repositório, como mostra **Instalação**.
+
+**Qual é a extensão dos arquivos?**
+`.obm`.
+
+**Está pronta para produção?**
+É a versão 1.0.0 de um projeto de estudo. Teste com o seu caso antes de depender dela.
+
+---
+
+## 📄 Licença
+
+MIT, conforme declarado pelo autor. O arquivo `LICENSE` ainda não foi incluído no repositório.
+
+---
+
+<div align="center">
+
+Feito por [Estevam Souza](https://www.estevamsouza.com.br)
+
+</div>
