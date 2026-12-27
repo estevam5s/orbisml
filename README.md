@@ -897,7 +897,7 @@ Ainda não. O pacote não está publicado no crates.io. Compile a partir deste r
 
 ## 📄 Licença
 
-MIT, conforme declarado pelo autor. O arquivo `LICENSE` ainda não foi incluído no repositório.
+MIT, conforme declarado pelo autor. Texto completo em [`LICENSE`](LICENSE).
 
 ---
 

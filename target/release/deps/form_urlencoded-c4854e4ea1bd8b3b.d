@@ -1,7 +1,0 @@
-/Users/estevamsouza/Documents/language-marcacao/orbis-ml/target/release/deps/form_urlencoded-c4854e4ea1bd8b3b.d: /Users/estevamsouza/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/form_urlencoded-1.2.2/src/lib.rs
-
-/Users/estevamsouza/Documents/language-marcacao/orbis-ml/target/release/deps/libform_urlencoded-c4854e4ea1bd8b3b.rlib: /Users/estevamsouza/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/form_urlencoded-1.2.2/src/lib.rs
-
-/Users/estevamsouza/Documents/language-marcacao/orbis-ml/target/release/deps/libform_urlencoded-c4854e4ea1bd8b3b.rmeta: /Users/estevamsouza/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/form_urlencoded-1.2.2/src/lib.rs
-
-/Users/estevamsouza/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/form_urlencoded-1.2.2/src/lib.rs:
